@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PortFleet Ops</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>PortFleet Ops</h1>
+      <p>Application de gestion de la flotte logistique pour les opérations portuaires.</p>
+    </header>
+
+    <main>
+      <section class="kpi-grid" aria-label="Indicateurs clés">
+        <article class="kpi-card">
+          <h2>Véhicules actifs</h2>
+          <p id="kpi-active">0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Missions en cours</h2>
+          <p id="kpi-missions">0</p>
+        </article>
+        <article class="kpi-card">
+          <h2>Alertes maintenance</h2>
+          <p id="kpi-alerts">0</p>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Ajouter un véhicule</h2>
+        <form id="vehicle-form">
+          <label>
+            Identifiant
+            <input name="id" required placeholder="TRK-017" />
+          </label>
+          <label>
+            Type
+            <select name="type" required>
+              <option value="Camion">Camion</option>
+              <option value="Tracteur portuaire">Tracteur portuaire</option>
+              <option value="Chariot élévateur">Chariot élévateur</option>
+              <option value="Navette">Navette</option>
+            </select>
+          </label>
+          <label>
+            Zone
+            <select name="zone" required>
+              <option value="Terminal conteneurs">Terminal conteneurs</option>
+              <option value="Zone vrac">Zone vrac</option>
+              <option value="Quai Nord">Quai Nord</option>
+              <option value="Quai Sud">Quai Sud</option>
+            </select>
+          </label>
+          <label>
+            Prochaine maintenance
+            <input type="date" name="maintenance" required />
+          </label>
+          <button type="submit">Enregistrer</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Flotte</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Type</th>
+              <th>Zone</th>
+              <th>Statut</th>
+              <th>Maintenance</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="vehicle-table"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <template id="row-template">
+      <tr>
+        <td class="cell-id"></td>
+        <td class="cell-type"></td>
+        <td class="cell-zone"></td>
+        <td class="cell-status"></td>
+        <td class="cell-maintenance"></td>
+        <td><button class="mission-btn" type="button">Affecter mission</button></td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,118 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f7fb;
+  --text: #15354a;
+  --panel: #ffffff;
+  --primary: #0077b6;
+  --ok: #2a9d8f;
+  --warn: #e76f51;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 2rem 1rem;
+  background: linear-gradient(120deg, #003049, #005f73);
+  color: #fff;
+  text-align: center;
+}
+
+main {
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.8rem;
+}
+
+.kpi-card,
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 8%);
+}
+
+.kpi-card {
+  padding: 1rem;
+}
+
+.kpi-card p {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.panel {
+  padding: 1rem;
+}
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.8rem;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+input,
+select,
+button {
+  border-radius: 8px;
+  border: 1px solid #b8c6d3;
+  padding: 0.6rem;
+  font: inherit;
+}
+
+button {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #e4edf3;
+}
+
+.status-disponible {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.status-mission {
+  color: var(--warn);
+  font-weight: 600;
+}
